@@ -1,34 +1,45 @@
-import jwt from 'jsonwebtoken';
+import jwt from "jsonwebtoken";
+import asyncHandler from "express-async-handler";
+import prisma from "../prisma.js";
 
-const SECRET_KEY = process.env.SECRET_KEY || 'your_secret_key';
+const protect = asyncHandler(async (req, res, next) => {
+    let token;
 
-export const verifyToken = (req, res, next) => {
-    const token = req.headers['authorization']?.split(' ')[1];
+    if (
+        req.headers.authorization &&
+        req.headers.authorization.startsWith("Bearer")
+    ) {
+        try {
+            token = req.headers.authorization.split(" ")[1];
+
+            const decoded = jwt.verify(token, process.env.SECRET_KEY);
+
+            req.user = await prisma.user.findUnique({
+                where: { id: decoded.id },
+                select: { id: true, name: true, email: true, role: true },
+            });
+
+            next();
+        } catch (error) {
+            console.error(error);
+            res.status(401);
+            throw new Error("Not authorized, token failed");
+        }
+    }
 
     if (!token) {
-        return res.status(403).json({ message: 'No token provided' });
+        res.status(401);
+        throw new Error("Not authorized, no token");
     }
+});
 
-    jwt.verify(token, SECRET_KEY, (err, decoded) => {
-        if (err) {
-            return res.status(401).json({ message: 'Unauthorized' });
-        }
-        req.userId = decoded.id;
-        req.userRole = decoded.role;
+const admin = (req, res, next) => {
+    if (req.user && req.user.role === "ADMIN") {
         next();
-    });
+    } else {
+        res.status(401);
+        throw new Error("Not authorized as an admin");
+    }
 };
 
-export const verifyAdmin = (req, res, next) => {
-    if (req.userRole !== 'admin') {
-        return res.status(403).json({ message: 'Require Admin Role' });
-    }
-    next();
-};
-
-export const verifyMember = (req, res, next) => {
-    if (req.userRole !== 'member') {
-        return res.status(403).json({ message: 'Require Member Role' });
-    }
-    next();
-};
+export { protect, admin };

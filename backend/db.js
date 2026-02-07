@@ -6,6 +6,7 @@ const defaultData = {
     applications: []
 };
 
-const db = await JSONFilePreset('db.json', defaultData);
+const dbFile = process.env.NODE_ENV === 'test' ? 'db.test.json' : 'db.json';
+const db = await JSONFilePreset(dbFile, defaultData);
 
 export default db;

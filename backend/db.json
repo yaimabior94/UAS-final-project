@@ -29,6 +29,24 @@
       "username": "kuda",
       "password": "$2b$10$fIIirkx27v/bEhQl2r/gUOkeFnL/kUIkZyUboxlz50teRPDiLVSvi",
       "role": "admin"
+    },
+    {
+      "id": "c20f2abe-d403-4a87-b5d9-3ec9e13bf6e9",
+      "username": "atem",
+      "password": "$2b$10$ofedUDQctUl2iPOGhbLmie20uwdrgGy6RK8jFi0.GK16jowYvP/tO",
+      "role": "member"
+    },
+    {
+      "id": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "username": "yai",
+      "password": "$2b$10$Mqv9azgDeyuYyDnGfJB.6OpR545s4gPNdb4ky10JlrIt4iFxuiyE.",
+      "role": "member"
+    },
+    {
+      "id": "eb60e567-699b-457a-a52f-3f7da6aa881a",
+      "username": "mabior",
+      "password": "$2b$10$kSxzYopRGZo3zpRXXTWQNuEkycp0qF/mLd.yP/RsRk/sq28cQyztW",
+      "role": "admin"
     }
   ],
   "vacancies": [
@@ -51,6 +69,16 @@
       "type": "Part-time",
       "salary": "$140-$150",
       "postedAt": "2026-01-15T18:08:36.078Z"
+    },
+    {
+      "id": "1d26c57f-2dae-4879-92d2-be6a53f4d7ef",
+      "title": "Managing Director",
+      "company": "MTN company",
+      "location": "Bor , south sudan",
+      "salary": "$120.000.00-$350.000.00",
+      "description": "Manage and engage with clients for smooth facilitation \n",
+      "postedBy": "eb60e567-699b-457a-a52f-3f7da6aa881a",
+      "createdAt": "2026-01-25T16:55:56.432Z"
     }
   ],
   "applications": [
@@ -59,8 +87,64 @@
       "jobId": "8dd0a4ad-b0cb-48a5-a2dd-e06e16633cfe",
       "userId": "e10fc487-68b2-4bbc-9147-c23a228ce2fb",
       "coverLetter": "interested ",
-      "status": "pending",
+      "status": "accepted",
       "appliedAt": "2026-01-15T16:51:22.752Z"
+    },
+    {
+      "id": "c4ba7966-8c62-4a1c-80ca-fd1869d56b65",
+      "jobId": "8dd0a4ad-b0cb-48a5-a2dd-e06e16633cfe",
+      "userId": "c20f2abe-d403-4a87-b5d9-3ec9e13bf6e9",
+      "status": "accepted",
+      "appliedAt": "2026-01-18T05:59:42.354Z"
+    },
+    {
+      "id": "ea56800c-0402-45a3-a061-1f157cb8108d",
+      "jobId": "56b46bb6-2a09-428b-b0f5-33febf49f4cd",
+      "userId": "c20f2abe-d403-4a87-b5d9-3ec9e13bf6e9",
+      "status": "accepted",
+      "appliedAt": "2026-01-22T09:16:31.518Z"
+    },
+    {
+      "id": "e1538f67-f7e3-401c-a5e9-0834a13a5b2a",
+      "jobId": "1d26c57f-2dae-4879-92d2-be6a53f4d7ef",
+      "userId": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "status": "accepted",
+      "appliedAt": "2026-01-25T16:57:32.813Z"
+    },
+    {
+      "id": "1afaf8ef-01e0-4dae-9a41-5c99d57e39be",
+      "jobId": "1d26c57f-2dae-4879-92d2-be6a53f4d7ef",
+      "userId": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "status": "rejected",
+      "appliedAt": "2026-01-25T17:11:20.775Z"
+    },
+    {
+      "id": "7e395c0c-f5d9-4353-b91c-ded1470cf3c6",
+      "jobId": "8dd0a4ad-b0cb-48a5-a2dd-e06e16633cfe",
+      "userId": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "status": "accepted",
+      "appliedAt": "2026-01-25T17:12:28.369Z"
+    },
+    {
+      "id": "1285be2b-0ac9-4dc4-95f5-5b264d3ee0ef",
+      "jobId": "56b46bb6-2a09-428b-b0f5-33febf49f4cd",
+      "userId": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "status": "accepted",
+      "appliedAt": "2026-01-25T17:27:57.178Z"
+    },
+    {
+      "id": "6c065b52-9d4d-458b-b47c-656a18baf20f",
+      "jobId": "56b46bb6-2a09-428b-b0f5-33febf49f4cd",
+      "userId": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "status": "rejected",
+      "appliedAt": "2026-02-06T21:26:42.555Z"
+    },
+    {
+      "id": "dc14452b-a16c-4e32-9884-829b1c726b66",
+      "jobId": "8dd0a4ad-b0cb-48a5-a2dd-e06e16633cfe",
+      "userId": "d5ec1dfe-4453-45d5-87c0-3cc6de3b169f",
+      "status": "accepted",
+      "appliedAt": "2026-02-07T09:24:52.878Z"
     }
   ]
 }

@@ -5,7 +5,9 @@ import Register from './pages/Register';
 import Home from './pages/Home';
 import JobDetail from './pages/JobDetail';
 import Dashboard from './pages/Dashboard';
+import Profile from './pages/Profile';
 import Navbar from './components/Navbar';
+import { AnimatePresence } from 'framer-motion';
 
 const ProtectedRoute = ({ children, role }: { children: React.JSX.Element, role?: 'admin' | 'member' }) => {
 
@@ -17,31 +19,44 @@ const ProtectedRoute = ({ children, role }: { children: React.JSX.Element, role?
   return children;
 };
 
+import { ToastProvider, ScrollToTop, PageProgressBar, PageTransition } from './components/UXComponents';
+
 const App = () => {
   return (
     <Router>
       <AuthProvider>
-        <div className="min-h-screen bg-[#020617]">
-          <div className="bg-gradient-mesh"></div>
-          <Navbar />
-          <div className="pt-32 pb-16">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/jobs/:id" element={
-                <ProtectedRoute>
-                  <JobDetail />
-                </ProtectedRoute>
-              } />
-              <Route path="/dashboard" element={
-                <ProtectedRoute>
-                  <Dashboard />
-                </ProtectedRoute>
-              } />
-            </Routes>
+        <ToastProvider>
+          <div className="liquid-bg"></div>
+          <div className="relative z-10 min-h-screen flex flex-col">
+            <PageProgressBar />
+            <Navbar />
+            <ScrollToTop />
+            <main className="flex-grow pt-32 pb-16">
+              <AnimatePresence mode="wait">
+                <Routes>
+                  <Route path="/" element={<PageTransition><Home /></PageTransition>} />
+                  <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+                  <Route path="/register" element={<PageTransition><Register /></PageTransition>} />
+                  <Route path="/jobs/:id" element={
+                    <ProtectedRoute>
+                      <PageTransition><JobDetail /></PageTransition>
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/dashboard" element={
+                    <ProtectedRoute>
+                      <PageTransition><Dashboard /></PageTransition>
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/profile" element={
+                    <ProtectedRoute>
+                      <PageTransition><Profile /></PageTransition>
+                    </ProtectedRoute>
+                  } />
+                </Routes>
+              </AnimatePresence>
+            </main>
           </div>
-        </div>
+        </ToastProvider>
       </AuthProvider>
     </Router>
   );
